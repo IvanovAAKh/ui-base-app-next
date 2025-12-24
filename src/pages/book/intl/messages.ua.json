@@ -1,0 +1,19 @@
+{
+  "book.details.title": "Деталі книги",
+  "book.details.create": "Створення книги",
+  "book.details.edit": "Редагування книги",
+  "book.details.view": "Перегляд книги",
+  "book.details.save": "Зберегти",
+  "book.details.create_btn": "Створити",
+  "book.details.cancel": "Скасувати",
+  "book.details.back": "Назад",
+  "book.field.title": "Назва",
+  "book.field.author": "Автор",
+  "book.field.isbn": "ISBN",
+  "book.field.publishedDate": "Дата публікації",
+  "book.validation.required": "Це поле обов'язкове",
+  "book.validation.isbn": "ISBN має складатися з 10 або 13 цифр",
+  "book.save.success": "Книгу успішно збережено",
+  "book.save.error": "Помилка при збереженні книги",
+  "book.fetch.error": "Помилка при завантаженні деталей книги"
+}

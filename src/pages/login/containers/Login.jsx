@@ -12,7 +12,7 @@ import IconClose from 'components/icons/Close';
 import IconVisibilityOff from 'components/icons/VisibilityOff';
 import IconVisibilityOn from 'components/icons/VisibilityOn';
 import md5 from 'md5';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import TextField from 'components/TextField';
 import Typography from 'components/Typography';
 
@@ -85,7 +85,7 @@ function Login({
     signUpValidationErrors: [],
   });
 
-  const onCancelSignUp = () => setState({
+  const onCancelSignUp = useCallback(() => setState({
     ...state,
     externalErrors: [],
     signUpEmail: '',
@@ -96,7 +96,7 @@ function Login({
     signUpPasswordConfirm: '',
     signUpValidationErrors: [],
     isSignUpDialogOpened: false,
-  });
+  }), [state]);
 
   const getSignUpValidationErrors = () => {
     const errors = [];
@@ -129,7 +129,7 @@ function Login({
       ...state,
       externalErrors: messages,
     })
-  }, [errors]);
+  }, [errors, formatMessage, state]);
 
   useEffect(() => {
     if (state.isSignUpDialogOpened && !isFetchingSignUp && !isFailedSignUp) {
@@ -141,7 +141,7 @@ function Login({
       }
       onCancelSignUp();
     }
-  }, [isFetchingSignUp, isFailedSignUp]);
+  }, [isFetchingSignUp, isFailedSignUp, isAutoSignInAfterSignUp, onCancelSignUp, onSignIn, state.isSignUpDialogOpened, state.signUpLogin, state.signUpPassword]);
 
   return (
     <div className={classes.container}>
@@ -182,7 +182,10 @@ function Login({
           value={state.password}
         />
         {isFailedSignIn && state.externalErrors.map(errorMessage => (
-          <Typography color="error">
+          <Typography
+            color="error"
+            key={errorMessage}
+          >
             {errorMessage}
           </Typography>
         ))}
@@ -229,7 +232,10 @@ function Login({
             <Card variant="error">
               <CardTitle>
                 {state.externalErrors.map(errorMessage => (
-                  <Typography color="error">
+                  <Typography
+                    color="error"
+                    key={errorMessage}
+                  >
                     {errorMessage}
                   </Typography>
                 ))}

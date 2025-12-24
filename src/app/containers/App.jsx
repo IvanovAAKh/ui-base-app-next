@@ -12,6 +12,8 @@ import { addAxiosInterceptors } from 'misc/requests';
 import * as pages from 'constants/pages';
 import AuthoritiesProvider from 'misc/providers/AuthoritiesProvider';
 import DefaultPage from 'pageProviders/Default';
+import BooksPage from 'pageProviders/Books';
+import BookPage from 'pageProviders/Book';
 import Loading from 'components/Loading';
 import LoginPage from 'pageProviders/Login';
 import PageContainer from 'pageProviders/components/PageContainer';
@@ -46,11 +48,11 @@ function App() {
       onSignOut: () => dispatch(actionsUser.fetchSignOut()),
     });
     dispatch(actionsUser.fetchUser());
-    setState({
-      ...state,
+    setState((prevState) => ({
+      ...prevState,
       componentDidMount: true,
-    });
-  }, []);
+    }));
+  }, [dispatch]);
 
   return (
     <UserProvider>
@@ -71,6 +73,18 @@ function App() {
                 )}
                 {!isFetchingUser && (
                   <Routes>
+                    <Route
+                      element={<BooksPage />}
+                      path={`${pageURLs[pages.books]}`}
+                    />
+                    <Route
+                      element={<BookPage />}
+                      path={`${pageURLs[pages.book]}/:id`}
+                    />
+                    <Route
+                      element={<BookPage />}
+                      path={`${pageURLs[pages.book]}`}
+                    />
                     <Route
                       element={<DefaultPage />}
                       path={`${pageURLs[pages.defaultPage]}`}
