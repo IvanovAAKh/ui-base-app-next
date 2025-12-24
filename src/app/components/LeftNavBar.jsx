@@ -22,6 +22,11 @@ const getClasses = createUseStyles((theme) => ({
 
 const menuItems = [
   {
+    icon: <IconMenu />,
+    link: `${pagesURLs[pages.books]}`,
+    titleIntlId: `page.${pages.books}`,
+  },
+  {
     icon: <IconLockOpen />,
     link: `${pagesURLs[pages.secretPage]}`,
     neededAuthorities: [authorities.ENABLE_SEE_SECRET_PAGE],
@@ -74,6 +79,7 @@ function LeftNavBar() {
         <div className={classes.menuHeaderSpace} />
         {filteredItems.map(menuItem => (
           <Link
+            key={menuItem.link}
             onClick={onClose}
             to={{
               pathname: menuItem.link,

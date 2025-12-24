@@ -1,0 +1,19 @@
+{
+  "books.title": "Books List",
+  "books.add": "Add Book",
+  "books.filter": "Filter",
+  "books.table.title": "Title",
+  "books.table.isbn": "ISBN",
+  "books.table.actions": "Actions",
+  "books.delete.confirm.title": "Confirm Deletion",
+  "books.delete.confirm.message": "Are you sure you want to delete this book?",
+  "books.delete.success": "Book deleted successfully",
+  "books.delete.error": "Error deleting book",
+  "books.fetch.error": "Error fetching books",
+  "books.filter.title": "Title",
+  "books.filter.isbn": "ISBN",
+  "books.filter.authorId": "Author ID",
+  "books.pagination.rowsPerPage": "Rows per page:",
+  "books.no_data": "No books found",
+  "book.details.cancel": "Cancel"
+}

@@ -29,7 +29,7 @@ function PageAccessValidator({
 
   const hasAccess = useMemo(
     () => validateAccess(neededAuthorities, mode),
-    [neededAuthorities, validateAccess]
+    [neededAuthorities, validateAccess, mode]
   );
 
   useEffect(() => {
@@ -57,7 +57,7 @@ function PageAccessValidator({
         }));
       }
     }
-  }, [isFetchingUser, isAuthorized, hasAccess]);
+  }, [isFetchingUser, isFetchingSignIn, isAuthorized, hasAccess, changePage, location.pathname, locationSearch]);
 
   return (
     <>

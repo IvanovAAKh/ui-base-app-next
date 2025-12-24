@@ -1,0 +1,19 @@
+{
+  "book.details.title": "Book Details",
+  "book.details.create": "Create Book",
+  "book.details.edit": "Edit Book",
+  "book.details.view": "View Book",
+  "book.details.save": "Save",
+  "book.details.create_btn": "Create",
+  "book.details.cancel": "Cancel",
+  "book.details.back": "Back",
+  "book.field.title": "Title",
+  "book.field.author": "Author",
+  "book.field.isbn": "ISBN",
+  "book.field.publishedDate": "Published Date",
+  "book.validation.required": "This field is required",
+  "book.validation.isbn": "ISBN must be 10 or 13 digits long",
+  "book.save.success": "Book saved successfully",
+  "book.save.error": "Error saving book",
+  "book.fetch.error": "Error fetching book details"
+}

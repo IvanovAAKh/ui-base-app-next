@@ -11,13 +11,13 @@ function IntlProvider({
   messages,
 }) {
   const {
-    lang,
+    lang = DEFAULT_LANGUAGE,
   } = useLocationSearch();
 
   return (
     <ReactIntlProvider
       defaultLocale={locales[DEFAULT_LANGUAGE]}
-      locale={locales[lang]}
+      locale={locales[lang] || locales[DEFAULT_LANGUAGE]}
       messages={messages}
     >
       {children}

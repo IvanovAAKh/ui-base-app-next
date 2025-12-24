@@ -1,0 +1,18 @@
+{
+  "books.title": "Список книг",
+  "books.add": "Додати книгу",
+  "books.filter": "Фільтр",
+  "books.table.title": "Назва",
+  "books.table.isbn": "ISBN",
+  "books.table.actions": "Дії",
+  "books.delete.confirm.title": "Підтвердження видалення",
+  "books.delete.confirm.message": "Ви впевнені, що хочете видалити цю книгу?",
+  "books.delete.success": "Книгу успішно видалено",
+  "books.delete.error": "Помилка при видаленні книги",
+  "books.filter.title": "Назва",
+  "books.filter.isbn": "ISBN",
+  "books.filter.authorId": "ID Автора",
+  "books.pagination.rowsPerPage": "Рядків на сторінці:",
+  "books.no_data": "Книг не знайдено",
+  "book.details.cancel": "Скасувати"
+}

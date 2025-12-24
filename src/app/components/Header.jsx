@@ -147,7 +147,7 @@ function Header({
         </div>
         <div className={classes.toolBarContainerRight}>
           {actualOrderedRightPanelItemTypes.map((itemType) => (
-            <>
+            <React.Fragment key={itemType}>
               {itemType === rightPanelItemTypes.USER_NAME && (
                 <div ref={userMenuRef}>
                   <Hover
@@ -241,7 +241,7 @@ function Header({
                   </strong>
                 </Typography>
               )}
-            </>
+            </React.Fragment>
           ))}
         </div>
         <Menu
@@ -255,6 +255,7 @@ function Header({
         >
           {orderedInterfaceLangs.map(lang => (
             <MenuItem
+              key={lang}
               onClick={() => {
                 changePage({
                   locationSearch: {
